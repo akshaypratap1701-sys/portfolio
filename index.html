@@ -159,9 +159,9 @@ section{position:relative;scroll-margin-top:64px}
 @media(max-width:860px){.board-row{grid-template-columns:1fr auto;gap:6px 12px}.board-row .lane{grid-column:1/-1}.board-row.head{display:none}}
 
 /* ---------- highlights: pallets ---------- */
-.pallets{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.pallets{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;grid-auto-flow:dense}
 .pallet{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px;position:relative;overflow:hidden;display:flex;flex-direction:column}
-.pallet.feature{grid-column:span 2;background:var(--ink);color:#fff;border-color:var(--ink)}
+.pallet.feature{grid-column:span 2;grid-row:span 2;background:var(--ink);color:#fff;border-color:var(--ink)}
 .pallet .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber-deep)}
 .pallet.feature .lbl{color:var(--amber)}
 .pallet h3{font-size:24px;margin:12px 0 10px;line-height:1.15}
@@ -176,8 +176,10 @@ section{position:relative;scroll-margin-top:64px}
 .pallet .go a{font-family:var(--mono);font-size:12.5px;text-decoration:none;padding:9px 15px;border-radius:30px;border:1px solid var(--line)}
 .pallet.feature .go a{border-color:rgba(255,255,255,.25)}
 .pallet .go a:hover{border-color:var(--amber)}
+.eyp-video{margin-top:22px;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.15);background:#000;position:relative;z-index:1}.eyp-video video{width:100%;display:block;aspect-ratio:16/9}.eyp-video .cap{font-family:var(--mono);font-size:11.5px;color:#9DB0C7;background:var(--ink-2);padding:10px 14px}
 .pallet .crate{position:absolute;right:-20px;bottom:-20px;width:150px;opacity:.12}
-@media(max-width:900px){.pallets{grid-template-columns:1fr}.pallet.feature{grid-column:auto}}
+.pallet:last-child{grid-column:span 2}
+@media(max-width:900px){.pallet:last-child{grid-column:auto}.pallets{grid-template-columns:1fr}.pallet.feature{grid-column:auto;grid-row:auto}}
 
 /* ---------- education + beyond ---------- */
 .two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
@@ -543,7 +545,7 @@ footer .small{margin-top:70px;font-family:var(--mono);font-size:12px;color:#5F75
           <div>PPI<small>EY-Parthenon</small></div>
           <div>Top 5<small>of 200 teams</small></div>
         </div>
-        <div class="go" id="eypGo"></div>
+        <div class="eyp-video"><video src="media/sunishchit-ad.mp4" poster="media/sunishchit-poster.jpg" controls muted playsinline preload="metadata" id="eypVid"></video><div class="cap">▶ Our pitch film: how Sunishchit confirms a COD parcel on WhatsApp before it ships</div></div>
         <svg class="crate" viewBox="0 0 100 100"><rect x="5" y="5" width="90" height="90" fill="none" stroke="#F2A33A" stroke-width="5"/><path d="M5 5L95 95M95 5L5 95" stroke="#F2A33A" stroke-width="5"/></svg>
       </div>
       <div class="pallet">
@@ -682,15 +684,13 @@ footer .small{margin-top:70px;font-family:var(--mono);font-size:12px;color:#5F75
 <script src="vendor/MotionPathPlugin.min.js"></script>
 <script src="vendor/lenis.min.js"></script>
 <script>
-/* Paste the EY-Parthenon pitch video link here to show a "Watch the pitch" button */
-const EYP_VIDEO_URL = '';
 
 (() => {
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const desktop = matchMedia('(min-width: 861px)').matches;
 gsap.registerPlugin(ScrollTrigger, MotionPathPlugin);
 
-if (EYP_VIDEO_URL) document.getElementById('eypGo').innerHTML = `<a href="${EYP_VIDEO_URL}" target="_blank">▶ Watch the pitch</a>`;
+const vid = document.getElementById('eypVid'); ScrollTrigger.create({ trigger: vid, start: 'top 75%', end: 'bottom 20%', onEnter: () => vid.play().catch(()=>{}), onEnterBack: () => vid.play().catch(()=>{}), onLeave: () => vid.pause(), onLeaveBack: () => vid.pause() });
 
 /* smooth scroll */
 let lenis;
