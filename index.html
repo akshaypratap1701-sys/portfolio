@@ -9,11 +9,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#0B1624; --ink-2:#12233A; --ink-3:#1B3150;
-  --paper:#F3EFE6; --panel:#FFFFFF; --panel-2:#EAE5D9;
-  --text:#14202E; --muted:#5D6877; --line:#DDD6C7;
-  --amber:#F2A33A; --amber-deep:#C97A12; --teal:#1FA597; --red:#E4572E;
-  --primary:#1B3150;
+  --ink:#1C2321; --ink-2:#262E2B; --ink-3:#323B37;
+  --paper:#F4F2EC; --panel:#FFFFFF; --panel-2:#E9E6DD;
+  --text:#1C2321; --muted:#5E6661; --line:#DCD8CC;
+  --amber:#1F6B57; --amber-deep:#1F6B57; --teal:#1F6B57; --red:#B4532F;
+  --primary:#1F6B57;
   --display:'Space Grotesk',sans-serif; --body:'IBM Plex Sans',sans-serif; --mono:'IBM Plex Mono',monospace;
 }
 *{box-sizing:border-box}
@@ -35,8 +35,8 @@ section{position:relative;scroll-margin-top:64px}
 .topnav.solid{background:rgba(11,22,36,.88);backdrop-filter:blur(12px);border-color:rgba(255,255,255,.08)}
 .topnav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
 .brand{font-family:var(--mono);font-size:13px;color:#fff;display:flex;align-items:center;gap:10px;letter-spacing:.06em;text-decoration:none}
-.brand .dot{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 rgba(31,165,151,.6);animation:ping 2.2s infinite}
-@keyframes ping{70%{box-shadow:0 0 0 8px rgba(31,165,151,0)}100%{box-shadow:0 0 0 0 rgba(31,165,151,0)}}
+.brand .dot{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 rgba(31,107,87,.6);animation:ping 2.2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px rgba(31,107,87,0)}100%{box-shadow:0 0 0 0 rgba(31,107,87,0)}}
 .nav-links{display:flex;gap:26px;align-items:center}
 .nav-links a,.nav-links button{font-family:var(--mono);font-size:12.5px;color:rgba(255,255,255,.72);text-decoration:none;background:none;border:0;cursor:pointer;padding:4px 0;position:relative}
 .nav-links a:hover,.nav-links button:hover,.nav-links a.active{color:#fff}
@@ -53,7 +53,7 @@ section{position:relative;scroll-margin-top:64px}
 .hero{background:radial-gradient(1200px 600px at 80% 20%,#1B3150 0%,var(--ink) 60%);color:#fff;min-height:100vh;padding:120px 0 0;overflow:hidden}
 .hero .grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse 80% 70% at 60% 40%,#000 30%,transparent 80%);pointer-events:none}
 .hero-top{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;position:relative;z-index:2}
-.status-chip{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;color:#CFE7E3;border:1px solid rgba(31,165,151,.45);background:rgba(31,165,151,.1);padding:7px 14px;border-radius:30px;margin-bottom:26px}
+.status-chip{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;color:#CFE7E3;border:1px solid rgba(31,107,87,.45);background:rgba(31,107,87,.1);padding:7px 14px;border-radius:30px;margin-bottom:26px}
 .status-chip i{width:7px;height:7px;border-radius:50%;background:var(--teal);animation:ping 2.2s infinite}
 .hero h1{font-size:clamp(46px,7.4vw,96px);line-height:.95;letter-spacing:-.03em}
 .hero h1 .line{display:block;overflow:hidden;padding-bottom:.06em}
@@ -66,17 +66,17 @@ section{position:relative;scroll-margin-top:64px}
 .btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:13px;padding:12px 20px;border-radius:40px;text-decoration:none;border:1px solid rgba(255,255,255,.2);color:#fff;transition:background .2s,border-color .2s,color .2s;will-change:transform}
 .btn.primary{background:var(--amber);border-color:var(--amber);color:var(--ink);font-weight:600}
 .btn:hover{border-color:var(--amber)}
-.btn.primary:hover{background:#ffb653}
+.btn.primary:hover{background:#185646}
 .hero-photo{position:absolute;right:28px;top:-10px;width:92px;height:92px;border-radius:50%;object-fit:cover;border:2px solid var(--amber);z-index:3}
 
 /* network map */
 .netmap{width:100%;height:auto;display:block;overflow:visible}
 .netmap .lane{fill:none;stroke:rgba(255,255,255,.16);stroke-width:1.4;stroke-dasharray:5 6}
-.netmap .lane.hot{stroke:rgba(242,163,58,.45)}
-.netmap .node circle.halo{fill:rgba(31,165,151,.12)}
+.netmap .lane.hot{stroke:rgba(31,107,87,.45)}
+.netmap .node circle.halo{fill:rgba(31,107,87,.12)}
 .netmap .node circle.core{fill:var(--ink);stroke:var(--teal);stroke-width:2}
 .netmap .node.plant circle.core{stroke:var(--amber)}
-.netmap .node.dc circle.core{stroke:#7FB2FF}
+.netmap .node.dc circle.core{stroke:#B4532F}
 .netmap .node text{font-family:var(--mono);font-size:10px;fill:#9DB0C7;letter-spacing:.06em}
 .netmap .stage{font-family:var(--mono);font-size:10px;fill:#5F7593;letter-spacing:.16em}
 .netmap .parcel{fill:var(--amber)}
@@ -105,17 +105,17 @@ section{position:relative;scroll-margin-top:64px}
 .route .sec-head{padding-top:110px}
 .route-pin{position:relative;height:100vh;display:flex;flex-direction:column;justify-content:center}
 .route-track{display:flex;gap:36px;padding:0 28px 0 max(28px,calc((100vw - 1160px)/2 + 28px));will-change:transform}
-.route-road{position:absolute;left:0;right:0;bottom:16vh;height:3px;background:repeating-linear-gradient(90deg,rgba(242,163,58,.55) 0 22px,transparent 22px 40px)}
+.route-road{position:absolute;left:0;right:0;bottom:16vh;height:3px;background:repeating-linear-gradient(90deg,rgba(31,107,87,.55) 0 22px,transparent 22px 40px)}
 .route-van{position:absolute;bottom:calc(16vh - 4px);left:6vw;width:74px;z-index:3}
 .stop{flex:0 0 min(440px,82vw);background:var(--ink-2);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:30px;position:relative}
-.stop::after{content:'';position:absolute;left:34px;bottom:-34px;width:2px;height:34px;background:rgba(242,163,58,.5)}
+.stop::after{content:'';position:absolute;left:34px;bottom:-34px;width:2px;height:34px;background:rgba(31,107,87,.5)}
 .stop .when{font-family:var(--mono);font-size:12px;color:var(--amber);letter-spacing:.08em}
 .stop h3{font-size:30px;margin:10px 0 4px;line-height:1.1}
 .stop .role{color:#C9D3E0;font-size:15px}
 .stop .scope{color:#8FA3BC;font-size:14px;margin-top:16px;line-height:1.5}
 .stop .big{font-family:var(--display);font-size:40px;font-weight:700;color:#fff;margin-top:22px;line-height:1}
 .stop .big small{display:block;font-family:var(--body);font-size:13.5px;font-weight:400;color:#9DB0C7;margin-top:8px}
-.stop.isb{background:linear-gradient(140deg,#24406A,var(--ink-2))}
+.stop.isb{background:linear-gradient(140deg,#2F3A36,var(--ink-2))}
 .stop .badge{position:absolute;top:24px;right:24px;font-family:var(--mono);font-size:10.5px;padding:5px 10px;border-radius:20px;border:1px solid rgba(255,255,255,.2);color:#C9D3E0}
 @media(max-width:860px){.route-pin{height:auto;padding-bottom:60px}.route-track{flex-direction:column;padding:0 28px}.stop{flex:auto}.route-road,.route-van,.stop::after{display:none}}
 
@@ -146,8 +146,8 @@ section{position:relative;scroll-margin-top:64px}
 @media(max-width:900px){.employer{grid-template-columns:1fr;gap:28px}.emp-side{position:static}.case{grid-template-columns:1fr;gap:12px}}
 
 /* ---------- departure board ---------- */
-.board-sec{background:#0A111C;color:#fff}
-.board{border:1px solid rgba(255,255,255,.1);border-radius:16px;overflow:hidden;background:#0E1826}
+.board-sec{background:#1C2321;color:#fff}
+.board{border:1px solid rgba(255,255,255,.1);border-radius:16px;overflow:hidden;background:#FFFFFF}
 .board-row{display:grid;grid-template-columns:170px 1fr 220px 130px;gap:18px;align-items:center;padding:16px 24px;border-top:1px solid rgba(255,255,255,.06);font-family:var(--mono);font-size:14px}
 .board-row.head{border-top:0;color:#5F7593;font-size:11px;letter-spacing:.14em;background:#0B1420}
 .board-row .lane{color:#C9D3E0}
@@ -203,6 +203,50 @@ footer .small{margin-top:70px;font-family:var(--mono);font-size:12px;color:#5F75
 
 .cursor-dot{position:fixed;left:0;top:0;width:10px;height:10px;border-radius:2px;background:var(--amber);pointer-events:none;z-index:400;transform:translate(-50%,-50%) rotate(45deg);mix-blend-mode:difference}
 @media(hover:none){.cursor-dot{display:none}}
+
+
+/* ---- light palette overrides ---- */
+.hero{background:var(--paper);color:var(--text)}
+.hero .grid-bg{background-image:linear-gradient(rgba(28,35,33,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(28,35,33,.06) 1px,transparent 1px)}
+.status-chip{color:var(--primary);background:rgba(31,107,87,.08)}
+.hero .tag{color:#3E4642}.hero .tag b{color:var(--text)}
+.hero .roles{color:var(--muted)}
+.hero h1 .accent{color:var(--primary)}
+.btn{color:var(--text);border-color:rgba(28,35,33,.22)}
+.btn.primary{color:#fff}
+.btn:hover{border-color:var(--primary);color:var(--primary)}.btn.primary:hover{color:#fff}
+footer .btn{color:#fff;border-color:rgba(255,255,255,.25)}footer .btn:hover{color:#fff;border-color:#8FC7B5}
+footer h2 span,footer .eyebrow{color:#8FC7B5}
+.netmap .lane{stroke:rgba(28,35,33,.18)}.netmap .lane.hot{stroke:rgba(31,107,87,.5)}
+.netmap .node circle.core{fill:var(--paper)}
+.netmap .node text{fill:#5E6661}.netmap .stage{fill:#8A918C}
+.netmap .parcel.t{fill:var(--red)}
+.kpi-strip{border-top:1px solid var(--line)}
+.kpi-strip .k{border-right:1px solid var(--line)}
+.kpi-strip .num{color:var(--text)}.kpi-strip .num em{color:var(--primary);font-size:.6em}
+.kpi-strip .lbl{color:var(--muted)}
+.topnav.solid{background:rgba(244,242,236,.92);border-color:var(--line)}
+.brand{color:var(--text)}
+.nav-links a,.nav-links button{color:var(--muted)}
+.nav-links a:hover,.nav-links button:hover,.nav-links a.active{color:var(--text)}
+.nav-toggle{color:var(--text);border-color:var(--line)}
+@media(max-width:860px){.nav-links{background:var(--paper)}.nav-links a,.nav-links button{border-color:var(--line)}}
+.road{background:rgba(28,35,33,.08)}
+.board-sec{background:var(--panel-2);color:var(--text)}
+.board{border-color:var(--line)}
+.board-row{border-color:var(--line)}
+.board-row.head{background:#F7F5F0;color:var(--muted)}
+.board-row .lane{color:var(--muted)}
+.board-row .val{color:var(--primary)}
+.flap b{background:var(--panel-2);color:var(--text)}
+.board-sec .sec-head p{color:var(--muted)}
+.pallet.feature{background:var(--ink)}
+.pallet.feature .lbl,.pallet .prize div em{color:#8FC7B5}
+.case{grid-template-columns:1fr}
+.case::before{background:var(--primary)}
+.emp-side .award{border-left-color:var(--primary)}
+.emp-logo{background:var(--primary)}
+.cursor-dot{mix-blend-mode:normal;background:var(--red)}
 
 /* business insights modal */
 /* MODAL  Business Insights */
@@ -265,15 +309,14 @@ footer .small{margin-top:70px;font-family:var(--mono);font-size:12px;color:#5F75
 <body>
 
 <div class="road"><div class="road-fill" id="roadFill"></div></div>
-<svg class="road-truck" id="roadTruck" viewBox="0 0 30 16" aria-hidden="true"><rect x="0" y="2" width="18" height="10" rx="1.5" fill="#F2A33A"/><path d="M18 5h6l4 4v3H18z" fill="#F3EFE6"/><circle cx="6" cy="13" r="2.4" fill="#0B1624"/><circle cx="23" cy="13" r="2.4" fill="#0B1624"/></svg>
+<svg class="road-truck" id="roadTruck" viewBox="0 0 30 16" aria-hidden="true"><rect x="0" y="2" width="18" height="10" rx="1.5" fill="#1F6B57"/><path d="M18 5h6l4 4v3H18z" fill="#F3EFE6"/><circle cx="6" cy="13" r="2.4" fill="#1C2321"/><circle cx="23" cy="13" r="2.4" fill="#1C2321"/></svg>
 
 <nav class="topnav" id="topnav">
   <div class="wrap">
     <a class="brand" href="#top"><span class="dot"></span>AKSHAY PRATAP SINGH</a>
     <div class="nav-links" id="navLinks">
-      <a href="#route">Journey</a>
-      <a href="#experience">Experience</a>
-      <a href="#impact">Impact</a>
+            <a href="#experience">Experience</a>
+      <a href="#impact">Focus</a>
       <a href="#highlights">Highlights</a>
       <a href="#education">Education</a>
       <button id="openInsights">Business Insights ↗</button>
@@ -292,7 +335,7 @@ footer .small{margin-top:70px;font-family:var(--mono);font-size:12px;color:#5F75
       <div>
         <div class="status-chip"><i></i>Open to full time roles from April 2027</div>
         <h1><span class="line"><span>Akshay</span></span><span class="line"><span>Pratap <span class="accent">Singh</span></span></span></h1>
-        <p class="tag">Supply chain consultant who makes goods move <b>faster, cheaper and on time</b>, from supplier to plant to shelf.</p>
+        <p class="tag">Supply chain consultant. I work on how goods get <b>planned, made, stored and moved</b>, from supplier to shelf.</p>
         <div class="roles">5.5 YRS · ALVAREZ &amp; MARSAL · FRACTAL ANALYTICS · VE COMMERCIAL VEHICLES · ISB PGP CO'27</div>
         <div class="hero-ctas">
           <a class="btn primary magnetic" href="#experience">See the work ↓</a>
@@ -306,56 +349,10 @@ footer .small{margin-top:70px;font-family:var(--mono);font-size:12px;color:#5F75
       </svg>
     </div>
     <div class="kpi-strip">
-      <div class="k"><div class="num"><em>$</em><span data-to="13" data-suf="M+">0</span></div><div class="lbl">inventory at expiry risk surfaced across 2,000+ SKUs</div><div class="who">Alvarez &amp; Marsal</div></div>
-      <div class="k"><div class="num"><em>$</em><span data-to="2" data-suf="B+">0</span></div><div class="lbl">freight spend on 24B+ units made comparable across 5 regions</div><div class="who">Fractal · P&amp;G client</div></div>
-      <div class="k"><div class="num"><em>$</em><span data-to="10" data-suf="M">0</span></div><div class="lbl">annual cost avoidance from a 5 year network redesign</div><div class="who">Fractal · Estée Lauder client</div></div>
-      <div class="k"><div class="num"><em>₹</em><span data-to="60" data-suf="Cr">0</span></div><div class="lbl">working capital freed by clearing ageing spares inventory</div><div class="who">VE Commercial Vehicles</div></div>
-    </div>
-  </div>
-</section>
-
-<!-- ROUTE -->
-<section class="route" id="route">
-  <div class="wrap"><div class="sec-head dark">
-    <div class="eyebrow">The route so far</div>
-    <h2>Three companies, one thread: getting the right stock to the right place.</h2>
-  </div></div>
-  <div class="route-pin" id="routePin">
-    <div class="route-road"></div>
-    <svg class="route-van" id="routeVan" viewBox="0 0 74 40" aria-hidden="true"><rect x="0" y="4" width="46" height="26" rx="3" fill="#F2A33A"/><text x="8" y="21" font-family="IBM Plex Mono" font-size="8" font-weight="600" fill="#0B1624">APS·LOG</text><path d="M46 11h16l10 10v9H46z" fill="#E8E2D4"/><path d="M50 14h10l6 7H50z" fill="#12233A"/><circle cx="14" cy="32" r="6" fill="#0B1624" stroke="#E8E2D4" stroke-width="2"/><circle cx="60" cy="32" r="6" fill="#0B1624" stroke="#E8E2D4" stroke-width="2"/></svg>
-    <div class="route-track" id="routeTrack">
-      <div class="stop">
-        <span class="badge">Stop 01</span>
-        <div class="when">OCT 2020 TO MAY 2022 · INDORE</div>
-        <h3>VE Commercial Vehicles</h3>
-        <div class="role">Deputy Manager, Aftermarket Supply Chain · Volvo Eicher JV</div>
-        <div class="scope">Ran supply chain planning for a ₹1,000Cr spares business: 5 distribution centres, 400+ dealers, 20,000+ SKUs.</div>
-        <div class="big">₹76Cr → ₹100Cr+<small>monthly aftermarket revenue, up 32% in a year</small></div>
-      </div>
-      <div class="stop">
-        <span class="badge">Stop 02</span>
-        <div class="when">JUN 2022 TO JAN 2026 · GURGAON</div>
-        <h3>Fractal Analytics</h3>
-        <div class="role">Consultant, Supply Chain · Business Consultant II</div>
-        <div class="scope">Led 4 US and EU programs for Fortune 500 consumer goods clients across network, logistics, warehousing and operations.</div>
-        <div class="big">4 Fortune 500 clients<small>P&amp;G (US and EU) · Estée Lauder · Constellation Brands</small></div>
-      </div>
-      <div class="stop">
-        <span class="badge">Stop 03</span>
-        <div class="when">FEB 2026 TO MAR 2026 · GURGAON</div>
-        <h3>Alvarez &amp; Marsal</h3>
-        <div class="role">Associate, Consumer Goods</div>
-        <div class="scope">Led supply chain risk analytics for a global consumer goods client: 500+ suppliers, 4 plants, 30+ brands.</div>
-        <div class="big">$13M+<small>inventory at expiry risk identified</small></div>
-      </div>
-      <div class="stop isb">
-        <span class="badge">Now</span>
-        <div class="when">APR 2026 TO MAR 2027 · MOHALI</div>
-        <h3>Indian School of Business</h3>
-        <div class="role">PGP, Class of 2027</div>
-        <div class="scope">Campus runner up at EY-Parthenon Quest with a last mile delivery fix, plus live projects with IndiGo and startups.</div>
-        <div class="big">Next stop?<small>Supply chain consulting or a logistics led company</small></div>
-      </div>
+      <div class="k"><div class="num">5.5 <em>yrs</em></div><div class="lbl">in supply chain planning and consulting</div></div>
+      <div class="k"><div class="num">3</div><div class="lbl">employers: A&amp;M, Fractal, VE Commercial Vehicles</div></div>
+      <div class="k"><div class="num">4</div><div class="lbl">Fortune 500 client programs across the US and EU</div></div>
+      <div class="k"><div class="num">ISB</div><div class="lbl">PGP Class of 2027, graduating March 2027</div></div>
     </div>
   </div>
 </section>
@@ -365,8 +362,8 @@ footer .small{margin-top:70px;font-family:var(--mono);font-size:12px;color:#5F75
   <div class="wrap">
     <div class="sec-head">
       <div class="eyebrow">Experience · 5 years 5 months</div>
-      <h2>Where I worked, and the client problems I solved there.</h2>
-      <p>My employers are Alvarez &amp; Marsal, Fractal Analytics and VE Commercial Vehicles. P&amp;G, Estée Lauder and Constellation Brands were clients I served while at Fractal.</p>
+      <h2>Where I've worked, most recent first.</h2>
+      <p>Three employers: Alvarez &amp; Marsal, Fractal Analytics and VE Commercial Vehicles. At Fractal I worked on client teams for P&amp;G, Estée Lauder and Constellation Brands.</p>
     </div>
 
     <div class="employer">
@@ -374,23 +371,18 @@ footer .small{margin-top:70px;font-family:var(--mono);font-size:12px;color:#5F75
         <div class="emp-logo">Alvarez &amp; Marsal</div>
         <div class="role">Associate, Consumer Goods</div>
         <div class="meta">Feb 2026 to Mar 2026 · Gurgaon</div>
-        <div class="scope">Short engagement before ISB, on a global consumer goods client's supply chain.</div>
+        <div class="scope">A short engagement before ISB, on a global consumer goods client.</div>
       </div>
-      <div>
-        <div class="clients-label">Engagement · <b>global consumer goods client</b></div>
-        <div class="conveyor">
-          <div class="case">
-            <div class="hit">$13M+<small>inventory at expiry risk identified</small></div>
-            <div>
-              <div class="client">Supply chain risk · 500+ suppliers · 4 plants · 30+ brands</div>
-              <h4>Found where lead times were eating into shelf life</h4>
-              <ul>
-                <li>Projected ~$100K savings by cutting assessment effort 20% across 2,000+ SKUs.</li>
-                <li>Prioritised the 23% of 800 materials at expiry risk, using a Python ANOVA model to rank what drove delivery delays.</li>
-              </ul>
-              <div class="tags"><span>Shelf life risk</span><span>Supplier lead times</span><span>Python ANOVA</span></div>
-            </div>
-          </div>
+      <div class="conveyor">
+        <div class="case">
+          <div class="client">Global consumer goods client · Supply chain risk</div>
+          <h4>Finding where supplier lead times were eating into shelf life</h4>
+          <ul>
+            <li>Identified $13M+ of inventory at expiry risk across 500+ suppliers, 4 plants and 30+ brands.</li>
+            <li>Prioritised the 23% of 800 materials at expiry risk by ranking delivery delay drivers with a Python ANOVA model.</li>
+            <li>Projected ~$100K savings by cutting assessment effort 20% across 2,000+ SKUs.</li>
+          </ul>
+          <div class="tags"><span>Shelf life risk</span><span>Supplier lead times</span><span>Python</span></div>
         </div>
       </div>
     </div>
@@ -400,66 +392,52 @@ footer .small{margin-top:70px;font-family:var(--mono);font-size:12px;color:#5F75
         <div class="emp-logo">Fractal Analytics</div>
         <div class="role">Consultant, Supply Chain (Business Consultant II)</div>
         <div class="meta">Jun 2022 to Jan 2026 · Gurgaon</div>
-        <div class="scope">Led 4 US and EU programs for Fortune 500 consumer goods clients.</div>
+        <div class="scope">Worked on 4 US and EU programs for Fortune 500 consumer goods clients, across network design, logistics, warehousing and plant operations.</div>
         <div class="awards">
-          <div class="award">Spot Award (1 of 200): 10/10 client NPS</div>
-          <div class="award">Fast track promotion in 15 months vs typical 24</div>
-          <div class="award">Winner, Fractal AI Hackathon: ₹1L prize</div>
+          <div class="award">Spot Award (1 of 200) for 10/10 client NPS</div>
+          <div class="award">Fast track promotion in 15 months vs the usual 24</div>
+          <div class="award">Winner, Fractal AI Hackathon</div>
         </div>
       </div>
-      <div>
-        <div class="clients-label">Clients served · <b>P&amp;G · Estée Lauder · Constellation Brands</b></div>
-        <div class="conveyor">
-          <div class="case">
-            <div class="hit">$10M<small>annual cost avoidance</small></div>
-            <div>
-              <div class="client">Client: Estée Lauder NA · $15B+ beauty · Network strategy</div>
-              <h4>Redesigned a supply network around 5 year demand</h4>
-              <ul>
-                <li>Aligned 5 year demand, plant capacity and capex to show where production could shift and where new capacity was needed.</li>
-                <li>Cut material delivery time 31% (29 to 20 days) across 1,000+ materials by mapping suppliers and reallocating plants.</li>
-                <li>Lowered cross region sourcing from 40% to 23% by moving production closer to demand.</li>
-              </ul>
-              <div class="tags"><span>Network design</span><span>Capacity planning</span><span>Regionalisation</span></div>
-            </div>
-          </div>
-          <div class="case">
-            <div class="hit">$2B+<small>freight spend made comparable</small></div>
-            <div>
-              <div class="client">Client: P&amp;G US · $87B+ FMCG · Transportation</div>
-              <h4>Built lane level freight cost baselines across 5 regions</h4>
-              <ul>
-                <li>Covered 24B+ units; 11 business units can now compare freight costs and flag high cost lanes on 20+ standard KPIs.</li>
-                <li>Led 3 engineers integrating 40+ systems and 55M+ records, scaling freight planning to 100+ planners.</li>
-                <li>Saved 20+ analyst hours a month and retired 8 reports by merging 3 systems into one live baseline.</li>
-              </ul>
-              <div class="tags"><span>Freight cost</span><span>Lane analytics</span><span>Volume and weight fill</span></div>
-            </div>
-          </div>
-          <div class="case">
-            <div class="hit">+12 to 15%<small>warehouse throughput</small></div>
-            <div>
-              <div class="client">Client: P&amp;G EU · Amiens site, 60K m² · Warehousing</div>
-              <h4>Built a warehouse control tower across material, dock and truck flows</h4>
-              <ul>
-                <li>Cut order cycle time 8 to 10% by flagging stock and resource constraints before dispatch using live SAP data.</li>
-                <li>Defined 15+ operating measures from 10+ site workshops on material flow, workforce allocation and dispatch.</li>
-              </ul>
-              <div class="tags"><span>Control tower</span><span>Dock and yard</span><span>SAP</span></div>
-            </div>
-          </div>
-          <div class="case">
-            <div class="hit">$5M<small>annual production uplift</small></div>
-            <div>
-              <div class="client">Client: Constellation Brands US · $9B+ · Manufacturing</div>
-              <h4>Unlocked 20% efficiency across 6 bottleneck machines</h4>
-              <ul>
-                <li>Pinpointed availability, speed and quality losses on each machine from 1M+ records after 5+ plant workshops.</li>
-                <li>Ranked 6 fixes by production impact by modelling the line sequence and how bottlenecks shift.</li>
-              </ul>
-              <div class="tags"><span>OEE</span><span>Bottleneck analysis</span><span>Plant operations</span></div>
-            </div>
-          </div>
+      <div class="conveyor">
+        <div class="case">
+          <div class="client">Client: Estée Lauder North America · Network strategy</div>
+          <h4>Reshaping a supply network around five years of demand</h4>
+          <ul>
+            <li>Unlocked $10M annual cost avoidance by aligning 5 year demand, plant capacity and capex.</li>
+            <li>Reduced material delivery time 31% (29 to 20 days) across 1,000+ materials by mapping suppliers and reallocating plants.</li>
+            <li>Lowered cross region sourcing from 40% to 23% by shifting production closer to demand.</li>
+          </ul>
+          <div class="tags"><span>Network design</span><span>Capacity planning</span><span>Regionalisation</span></div>
+        </div>
+        <div class="case">
+          <div class="client">Client: P&amp;G US · Transportation</div>
+          <h4>One common view of freight cost across 5 regions</h4>
+          <ul>
+            <li>Made $2B+ freight spend on 24B+ units comparable across 5 regions through lane level cost baselines.</li>
+            <li>Led 3 engineers integrating 40+ systems and 55M+ records, scaling standard freight planning to 100+ planners.</li>
+            <li>Saved 20+ analyst hours a month and retired 8 reports by merging 3 systems into one live freight cost baseline.</li>
+          </ul>
+          <div class="tags"><span>Freight cost</span><span>Lane analytics</span><span>Fill rates</span></div>
+        </div>
+        <div class="case">
+          <div class="client">Client: P&amp;G Europe · Amiens warehouse, 60K m²</div>
+          <h4>A control tower for dock, yard and dispatch</h4>
+          <ul>
+            <li>Raised warehouse throughput 12 to 15% by finding delays across material, dock and truck operations.</li>
+            <li>Reduced order cycle time 8 to 10% by flagging stock and resource constraints before dispatch using live SAP data.</li>
+            <li>Developed 15+ operating measures from 10+ site workshops across material flow, workforce and dispatch.</li>
+          </ul>
+          <div class="tags"><span>Control tower</span><span>Warehouse ops</span><span>SAP</span></div>
+        </div>
+        <div class="case">
+          <div class="client">Client: Constellation Brands US · Manufacturing</div>
+          <h4>Finding the real bottlenecks on a production line</h4>
+          <ul>
+            <li>Identified a $5M annual production uplift by unlocking 20% efficiency across 6 machines.</li>
+            <li>Pinpointed availability, speed and quality losses from 1M+ records after 5+ plant workshops, then ranked fixes by production impact.</li>
+          </ul>
+          <div class="tags"><span>OEE</span><span>Bottlenecks</span><span>Plant operations</span></div>
         </div>
       </div>
     </div>
@@ -469,64 +447,49 @@ footer .small{margin-top:70px;font-family:var(--mono);font-size:12px;color:#5F75
         <div class="emp-logo">VE Commercial Vehicles</div>
         <div class="role">Deputy Manager, Aftermarket Supply Chain</div>
         <div class="meta">Oct 2020 to May 2022 · Indore · Volvo Eicher JV</div>
-        <div class="scope">₹1,000Cr spares business · 5 centres · 400+ dealers · 20,000+ SKUs · 200+ users.</div>
+        <div class="scope">Planning for a ₹1,000Cr spares business: 5 distribution centres, 400+ dealers, 20,000+ SKUs.</div>
         <div class="awards">
           <div class="award">TBEMF Excellence Award (10 of 2,000)</div>
-          <div class="award">2× Employee of the Month, back to back</div>
+          <div class="award">Employee of the Month, twice in a row</div>
         </div>
       </div>
-      <div>
-        <div class="clients-label">In house · <b>aftermarket spares network</b></div>
-        <div class="conveyor">
-          <div class="case">
-            <div class="hit">+32%<small>monthly revenue, ₹76Cr to ₹100Cr+</small></div>
-            <div>
-              <div class="client">Replenishment · Theory of Constraints</div>
-              <h4>Lifted parts availability ~10% across 400+ dealers in a year</h4>
-              <ul>
-                <li>Scaled TOC replenishment at 5 DCs and 400+ dealers: automated stock orders, minimum order checks and colour coded allocation.</li>
-              </ul>
-              <div class="tags"><span>TOC buffers</span><span>Dealer replenishment</span><span>Parts availability</span></div>
-            </div>
-          </div>
-          <div class="case">
-            <div class="hit">₹60Cr<small>working capital freed</small></div>
-            <div>
-              <div class="client">Inventory health</div>
-              <h4>Cleared ₹200Cr of ageing stock from a ₹1,200Cr book</h4>
-              <ul><li>Used write offs, auctions and buybacks to clear 16% of the inventory book.</li></ul>
-              <div class="tags"><span>Working capital</span><span>Ageing inventory</span></div>
-            </div>
-          </div>
-          <div class="case">
-            <div class="hit">4.2x → 5.1x<small>inventory turns, up 21%</small></div>
-            <div>
-              <div class="client">Demand planning and forecasting</div>
-              <h4>Rebuilt demand models and stocking norms for 20,000+ SKUs</h4>
-              <ul><li>Lifted forecast accuracy from 71% to 79% across 5 centres using order history, then reset stocking norms by demand segment.</li></ul>
-              <div class="tags"><span>Forecasting</span><span>SKU segmentation</span><span>Stocking norms</span></div>
-            </div>
-          </div>
+      <div class="conveyor">
+        <div class="case">
+          <div class="client">Replenishment · Theory of Constraints</div>
+          <h4>Getting the right parts to 400+ dealers</h4>
+          <ul>
+            <li>Grew monthly aftermarket revenue 32% (₹76Cr to ₹100Cr+) by lifting parts availability ~10% across 400+ dealers in one year.</li>
+            <li>Scaled TOC replenishment at 5 DCs and 400+ dealers, automating stock orders, minimum order checks and colour coded allocation.</li>
+          </ul>
+          <div class="tags"><span>TOC buffers</span><span>Replenishment</span><span>Dealer network</span></div>
+        </div>
+        <div class="case">
+          <div class="client">Demand planning and inventory</div>
+          <h4>Better forecasts, leaner stock</h4>
+          <ul>
+            <li>Improved forecast accuracy from 71% to 79% by rebuilding demand models for 20,000+ SKUs.</li>
+            <li>Raised inventory turns 21% (4.2x to 5.1x) by segmenting SKUs by demand and resetting stocking norms.</li>
+            <li>Freed ₹60Cr working capital by cutting ₹200Cr of ageing inventory through write offs, auctions and buybacks.</li>
+          </ul>
+          <div class="tags"><span>Forecasting</span><span>SKU segmentation</span><span>Working capital</span></div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- DEPARTURE BOARD -->
-<section class="sec board-sec dark" id="impact">
+<!-- CAPABILITIES BOARD -->
+<section class="sec board-sec" id="impact">
   <div class="wrap">
-    <div class="sec-head"><div class="eyebrow">Impact board</div><h2>Every result, delivered.</h2><p>The headline numbers from each engagement, on one board.</p></div>
+    <div class="sec-head"><div class="eyebrow">What I work on</div><h2>The parts of the supply chain I know well.</h2></div>
     <div class="board" id="board">
-      <div class="board-row head"><div>COMPANY</div><div>LANE</div><div>RESULT</div><div>STATUS</div></div>
-      <div class="board-row"><div>A&amp;M</div><div class="lane">Expiry risk · 2,000+ SKUs</div><div class="val" data-flap="$13M+ AT RISK"></div><div class="st">DELIVERED</div></div>
-      <div class="board-row"><div>FRACTAL</div><div class="lane">Estée Lauder network redesign</div><div class="val" data-flap="$10M SAVED/YR"></div><div class="st">DELIVERED</div></div>
-      <div class="board-row"><div>FRACTAL</div><div class="lane">Estée Lauder material lead time</div><div class="val" data-flap="29 TO 20 DAYS"></div><div class="st">DELIVERED</div></div>
-      <div class="board-row"><div>FRACTAL</div><div class="lane">P&amp;G US freight baselines</div><div class="val" data-flap="$2B+ SPEND"></div><div class="st">DELIVERED</div></div>
-      <div class="board-row"><div>FRACTAL</div><div class="lane">P&amp;G EU warehouse throughput</div><div class="val" data-flap="+12 TO 15%"></div><div class="st">DELIVERED</div></div>
-      <div class="board-row"><div>FRACTAL</div><div class="lane">Constellation line efficiency</div><div class="val" data-flap="$5M UPLIFT"></div><div class="st">DELIVERED</div></div>
-      <div class="board-row"><div>VECV</div><div class="lane">Aftermarket revenue per month</div><div class="val" data-flap="+32% REVENUE"></div><div class="st">DELIVERED</div></div>
-      <div class="board-row"><div>VECV</div><div class="lane">Ageing inventory clean up</div><div class="val" data-flap="₹60CR FREED"></div><div class="st">DELIVERED</div></div>
+      <div class="board-row head"><div>AREA</div><div>WHERE</div><div>FOCUS</div><div>STATUS</div></div>
+      <div class="board-row"><div>PLAN</div><div class="lane">VECV · Fractal</div><div class="val" data-flap="DEMAND PLANNING"></div><div class="st">ON TIME</div></div>
+      <div class="board-row"><div>SOURCE</div><div class="lane">A&amp;M · Fractal</div><div class="val" data-flap="SUPPLIER RISK"></div><div class="st">ON TIME</div></div>
+      <div class="board-row"><div>MAKE</div><div class="lane">Fractal</div><div class="val" data-flap="PLANT CAPACITY"></div><div class="st">ON TIME</div></div>
+      <div class="board-row"><div>STORE</div><div class="lane">Fractal · VECV</div><div class="val" data-flap="WAREHOUSE OPS"></div><div class="st">ON TIME</div></div>
+      <div class="board-row"><div>MOVE</div><div class="lane">Fractal</div><div class="val" data-flap="FREIGHT COST"></div><div class="st">ON TIME</div></div>
+      <div class="board-row"><div>DELIVER</div><div class="lane">VECV · ISB</div><div class="val" data-flap="LAST MILE"></div><div class="st">ON TIME</div></div>
     </div>
   </div>
 </section>
@@ -546,7 +509,7 @@ footer .small{margin-top:70px;font-family:var(--mono);font-size:12px;color:#5F75
           <div>Top 5<small>of 200 teams</small></div>
         </div>
         <div class="eyp-video"><video src="media/sunishchit-ad.mp4" poster="media/sunishchit-poster.jpg" controls muted playsinline preload="metadata" id="eypVid"></video><div class="cap">▶ Our pitch film: how Sunishchit confirms a COD parcel on WhatsApp before it ships</div></div>
-        <svg class="crate" viewBox="0 0 100 100"><rect x="5" y="5" width="90" height="90" fill="none" stroke="#F2A33A" stroke-width="5"/><path d="M5 5L95 95M95 5L5 95" stroke="#F2A33A" stroke-width="5"/></svg>
+        <svg class="crate" viewBox="0 0 100 100"><rect x="5" y="5" width="90" height="90" fill="none" stroke="#1F6B57" stroke-width="5"/><path d="M5 5L95 95M95 5L5 95" stroke="#1F6B57" stroke-width="5"/></svg>
       </div>
       <div class="pallet">
         <div class="lbl">Winner · Fractal AI Hackathon</div>
@@ -565,9 +528,9 @@ footer .small{margin-top:70px;font-family:var(--mono);font-size:12px;color:#5F75
         <p>Designing the go to market and card strategy for ~150K monthly sign ups toward 4Mn co-brand cards by Aug 2028.</p>
       </div>
       <div class="pallet">
-        <div class="lbl">Recognition · VE Commercial Vehicles</div>
-        <h3>TBEMF Excellence Award</h3>
-        <p>One of 10 among 2,000 employees recognised for operational impact, plus Employee of the Month twice in a row.</p>
+        <div class="lbl">Community · Supply chain</div>
+        <h3>A 400+ member supply chain circle</h3>
+        <p>I run a WhatsApp community where supply chain folks share jobs, insights and learning resources, and I mentor people pro bono on Topmate.</p>
       </div>
     </div>
   </div>
@@ -592,7 +555,7 @@ footer .small{margin-top:70px;font-family:var(--mono);font-size:12px;color:#5F75
     <div class="beyond">
       <div class="chipcard"><div class="n">150+</div><p>copies sold of my novel <a href="https://amzn.in/d/0ibBOtJ1" target="_blank">My Great Resignation</a>, rated 4.9/5 on Amazon</p></div>
       <div class="chipcard"><div class="n">5M+</div><p>views on LinkedIn and Quora, with 15K+ followers</p></div>
-      <div class="chipcard"><div class="n">400+</div><p>members in the supply chain community I built on WhatsApp</p></div>
+      <div class="chipcard"><div class="n">300+</div><p>members in the Fractal Book Club I started</p></div>
       <div class="chipcard"><div class="n">30+</div><p>people mentored pro bono on <a href="https://topmate.io/akshay_pratap_singh17" target="_blank">Topmate</a>, as a top 1% mentor</p></div>
     </div>
   </div>
@@ -711,7 +674,7 @@ document.getElementById('navToggle').onclick = () => navLinks.classList.toggle('
 const topnav = document.getElementById('topnav');
 ScrollTrigger.create({ start: 80, onUpdate: s => topnav.classList.toggle('solid', s.scroll() > 80) });
 topnav.classList.toggle('solid', scrollY > 80);
-['route','experience','impact','highlights','education','contact'].forEach(id => {
+['experience','impact','highlights','education','contact'].forEach(id => {
   const link = navLinks.querySelector(`a[href="#${id}"]`); if (!link) return;
   ScrollTrigger.create({ trigger: '#' + id, start: 'top center', end: 'bottom center',
     onToggle: s => s.isActive && (navLinks.querySelectorAll('a').forEach(x => x.classList.remove('active')), link.classList.add('active')) });
@@ -769,33 +732,17 @@ if (!reduce) {
 gsap.from('.hero h1 .line > span', { yPercent: 110, duration: 1.1, ease: 'expo.out', stagger: .12, delay: .1 });
 gsap.from(['.status-chip','.hero .tag','.hero .roles','.hero-ctas','.hero-photo'], { y: 24, opacity: 0, duration: .9, ease: 'power3.out', stagger: .1, delay: .5 });
 gsap.from('.kpi-strip .k', { y: 40, opacity: 0, duration: .9, stagger: .12, ease: 'power3.out', delay: .9 });
-document.querySelectorAll('[data-to]').forEach(el => {
-  const o = { v: 0 }, to = +el.dataset.to;
-  gsap.to(o, { v: to, duration: 2, ease: 'power2.out', delay: 1.1, onUpdate: () => el.textContent = Math.round(o.v) + el.dataset.suf });
-});
+
 
 /* section heads: rise in */
 gsap.utils.toArray('.sec-head').forEach(h => gsap.from(h.children, { y: 40, opacity: 0, duration: .9, stagger: .1, ease: 'power3.out', scrollTrigger: { trigger: h, start: 'top 80%' } }));
-
-/* career route: pinned horizontal drive */
-const track = document.getElementById('routeTrack'), van = document.getElementById('routeVan');
-if (desktop && !reduce) {
-  const dist = () => track.scrollWidth - innerWidth + 40;
-  const tl = gsap.timeline({ scrollTrigger: { trigger: '#routePin', pin: true, scrub: 1, start: 'top top', end: () => '+=' + dist(), invalidateOnRefresh: true } });
-  tl.to(track, { x: () => -dist(), ease: 'none' }, 0)
-    .to(van, { x: () => innerWidth * .7, ease: 'none' }, 0)
-    .to(van, { y: -3, duration: .02, repeat: 40, yoyo: true, ease: 'none' }, 0);
-  gsap.from('.stop', { y: 60, opacity: 0, stagger: .15, duration: .8, scrollTrigger: { trigger: '#routePin', start: 'top 70%' } });
-} else {
-  gsap.utils.toArray('.stop').forEach(s => gsap.from(s, { y: 40, opacity: 0, duration: .8, scrollTrigger: { trigger: s, start: 'top 85%' } }));
-}
 
 /* conveyor: cases slide in from the left like boxes on a belt */
 gsap.utils.toArray('.conveyor').forEach(c => gsap.from(c.children, { x: -120, opacity: 0, rotate: -2, duration: .9, stagger: .14, ease: 'power3.out', scrollTrigger: { trigger: c, start: 'top 80%' } }));
 gsap.utils.toArray('.emp-logo').forEach(l => gsap.from(l, { scale: .6, opacity: 0, duration: .7, ease: 'back.out(2)', scrollTrigger: { trigger: l, start: 'top 85%' } }));
 
-/* departure board split-flap */
-const CH = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789$₹+%/';
+/* capability board split-flap */
+const CH = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 document.querySelectorAll('[data-flap]').forEach(el => {
   const txt = el.dataset.flap; el.innerHTML = '<span class="flap">' + [...txt].map(c => `<b>${c === ' ' ? '&nbsp;' : '·'}</b>`).join('') + '</span>';
   el._b = [...el.querySelectorAll('b')]; el._t = txt;
