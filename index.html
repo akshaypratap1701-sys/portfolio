@@ -700,5 +700,218 @@ onScroll();
 updateActiveNav();
 </script>
 
+<!-- ===== Motion layer (inspired by Motion Primitives, Watermelon UI, Haikei) ===== -->
+<style id="motion-layer">
+/* 1. Hero name: per-letter blur-in (Motion Primitives "TextEffect") */
+.hero h1 .ch{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(18px);
+  animation:chIn .7s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i) * 32ms + 150ms);}
+@keyframes chIn{to{opacity:1;filter:blur(0);transform:none;}}
+.hero .role,.hero p.sub,.badge-row,.hero-photo-wrap{opacity:0;animation:fadeUp .8s cubic-bezier(.2,.7,.2,1) forwards;}
+.badge-row{animation-delay:.05s}.hero .role{animation-delay:.65s}.hero p.sub{animation-delay:.8s}.hero-photo-wrap{animation-delay:.4s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
+
+/* Gradient sweep on the surname line */
+.hero h1 .shine{background:linear-gradient(100deg,var(--text) 0%,var(--text) 40%,var(--primary) 50%,var(--gold) 58%,var(--text) 68%,var(--text) 100%);
+  background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:chIn .7s cubic-bezier(.2,.7,.2,1) calc(var(--i) * 32ms + 150ms) forwards, shine 6s ease-in-out 1.6s infinite;}
+.hero h1 .shine .ch{color:inherit}
+@keyframes shine{0%{background-position:100% 0}50%,100%{background-position:0 0}}
+
+/* Rotating role word */
+.rotator{display:inline-grid;vertical-align:bottom;overflow:hidden;height:1.5em;}
+.rotator span{grid-area:1/1;color:var(--gold);font-weight:600;transform:translateY(110%);opacity:0;transition:transform .55s cubic-bezier(.2,.7,.2,1),opacity .55s;}
+.rotator span.on{transform:none;opacity:1}
+.rotator span.out{transform:translateY(-110%);opacity:0}
+.rotator span{white-space:nowrap}
+@media (max-width:600px){.rotator{display:grid;margin-top:2px}}
+
+/* 2. Haikei-style layered waves + morphing blob */
+.hero-waves{position:absolute;left:0;right:0;bottom:-1px;height:120px;pointer-events:none;z-index:0}
+.hero-waves path{animation:waveDrift 14s ease-in-out infinite alternate}
+.hero-waves path:nth-child(2){animation-duration:18s}.hero-waves path:nth-child(3){animation-duration:22s}
+@keyframes waveDrift{from{transform:translateX(0)}to{transform:translateX(-60px)}}
+.hero-blob{position:absolute;top:60px;right:4%;width:420px;height:420px;pointer-events:none;z-index:0;opacity:.55;filter:blur(2px)}
+.hero .wrap{position:relative;z-index:1}
+
+/* 3. Client marquee */
+.marquee{border-bottom:1px solid var(--line);background:var(--panel);overflow:hidden;padding:18px 0;position:relative;
+  mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);}
+.marquee-track{display:flex;gap:56px;width:max-content;animation:marq 32s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-item{font-family:var(--display);font-size:18px;font-weight:600;color:var(--muted);white-space:nowrap;display:flex;align-items:center;gap:56px;transition:color .2s}
+.marquee-item:hover{color:var(--primary)}
+.marquee-item::after{content:'✦';color:var(--gold);font-size:12px}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* 4. Better scroll reveal: blur + stagger */
+.reveal{filter:blur(6px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1),filter .7s;transition-delay:var(--d,0ms)}
+.reveal.in{filter:blur(0)}
+
+/* 5. Spotlight + tilt cards (Watermelon UI style) */
+.card,.edu-card,.stub,.pill{position:relative;overflow:hidden;transform-style:preserve-3d;will-change:transform}
+.card::after,.edu-card::after,.stub::after,.pill::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(46,92,134,.12),transparent 45%);}
+.card:hover::after,.edu-card:hover::after,.stub:hover::after,.pill:hover::after{opacity:1}
+.card::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),var(--gold),transparent 60%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;}
+.card:hover::before{opacity:1}
+
+/* 6. Magnetic buttons */
+.hero-links a,.demo-link{transition:transform .25s cubic-bezier(.2,.7,.2,1),border-color .2s,color .2s,background .2s}
+
+/* 7. Route timeline draws in */
+.route-card .dot{transform:scale(0);transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.route-card .route-line{transform:scaleX(0);transform-origin:left;transition:transform .6s ease}
+.route-card .label{opacity:0;transition:opacity .5s}
+.route-card.drawn .dot{transform:scale(1)}.route-card.drawn .route-line{transform:scaleX(1)}.route-card.drawn .label{opacity:1}
+
+/* 8. KPI chips pop */
+.kpi{transition:transform .2s,background .2s}
+.kpi:hover{transform:translateY(-2px)}
+.stop.in .kpi{animation:pop .5s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--k) * 80ms + 250ms)}
+@keyframes pop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+
+/* 9. Section heading underline grow */
+.sec-head h2{position:relative}
+.sec-head h2::after{content:'';position:absolute;left:0;bottom:-6px;height:2px;width:100%;background:linear-gradient(90deg,var(--gold),transparent);
+  transform:scaleX(0);transform-origin:left;transition:transform .9s cubic-bezier(.2,.7,.2,1) .2s}
+.sec-head.in h2::after{transform:scaleX(1)}
+
+/* 10. Cursor glow follower (desktop only) */
+.cursor-glow{position:fixed;width:340px;height:340px;border-radius:50%;pointer-events:none;z-index:1;left:0;top:0;
+  background:radial-gradient(circle,rgba(169,119,46,.10),transparent 65%);transform:translate(-50%,-50%);transition:opacity .3s;opacity:0}
+@media (hover:none){.cursor-glow{display:none}}
+
+@media (prefers-reduced-motion: reduce){
+  .hero h1 .ch,.hero .role,.hero p.sub,.badge-row,.hero-photo-wrap{opacity:1!important;filter:none!important;transform:none!important}
+  .reveal{filter:none}.marquee-track{animation:none}
+  .route-card .dot,.route-card .route-line{transform:none}.route-card .label{opacity:1}
+}
+</style>
+
+<script id="motion-layer-js">
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hero = document.querySelector('.hero');
+
+  // Split hero name into letters
+  const h1 = hero.querySelector('h1');
+  let i = 0;
+  const split = txt => [...txt].map(c => c === ' ' ? ' ' : `<span class="ch" style="--i:${i++}">${c}</span>`).join('');
+  h1.innerHTML = `${split('Akshay Pratap')}<br><span class="shine ch" style="--i:${i++}">Singh</span>`;
+
+  // Rotating role words
+  const role = hero.querySelector('.role');
+  const words = ['Supply Chain & Data Products','Product Thinking','Strategy & Analytics'];
+  role.innerHTML = `Analytics Consultant · <span class="rotator">${words.map((w,k)=>`<span class="${k?'':'on'}">${w.replace('&','&amp;')}</span>`).join('')}</span>`;
+  if (!reduce) {
+    const spans = role.querySelectorAll('.rotator span'); let cur = 0;
+    setInterval(() => {
+      spans[cur].classList.replace('on','out');
+      const prev = spans[cur]; setTimeout(() => prev.classList.remove('out'), 600);
+      cur = (cur + 1) % spans.length; spans[cur].classList.add('on');
+    }, 2600);
+  }
+
+  // Haikei-style waves + morphing blob
+  hero.insertAdjacentHTML('afterbegin', `
+    <svg class="hero-blob" viewBox="0 0 200 200" aria-hidden="true">
+      <defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2E5C86" stop-opacity=".22"/><stop offset="1" stop-color="#A9772E" stop-opacity=".22"/></linearGradient></defs>
+      <path fill="url(#bg1)"><animate attributeName="d" dur="12s" repeatCount="indefinite"
+        values="M44,-58C56,-48,64,-33,68,-17C72,0,72,18,63,31C54,45,37,55,19,61C1,67,-19,70,-35,62C-51,54,-63,36,-68,17C-73,-2,-70,-23,-59,-38C-48,-53,-29,-63,-11,-65C7,-67,31,-68,44,-58Z;
+                M52,-62C66,-50,75,-31,74,-13C73,5,63,22,51,37C39,52,24,64,6,68C-12,72,-33,67,-47,54C-61,41,-68,20,-68,-1C-68,-22,-60,-44,-45,-56C-30,-68,-9,-71,10,-72C29,-73,38,-74,52,-62Z;
+                M44,-58C56,-48,64,-33,68,-17C72,0,72,18,63,31C54,45,37,55,19,61C1,67,-19,70,-35,62C-51,54,-63,36,-68,17C-73,-2,-70,-23,-59,-38C-48,-53,-29,-63,-11,-65C7,-67,31,-68,44,-58Z"/></path>
+    </svg>
+    <svg class="hero-waves" viewBox="0 0 1500 120" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="#2E5C86" fill-opacity=".06" d="M0 60 Q 150 20 300 55 T 600 50 T 900 60 T 1200 45 T 1560 55 V120 H0Z"/>
+      <path fill="#A9772E" fill-opacity=".07" d="M0 80 Q 170 50 340 78 T 680 72 T 1020 82 T 1360 70 T 1560 78 V120 H0Z"/>
+      <path fill="#FFFFFF" d="M0 100 Q 180 82 360 98 T 720 95 T 1080 100 T 1440 92 T 1560 98 V120 H0Z"/>
+    </svg>`);
+  hero.style.paddingBottom = '110px';
+  // translate blob path into viewBox center
+  hero.querySelector('.hero-blob path').setAttribute('transform','translate(100 100)');
+
+  // Client marquee after hero
+  const clients = ['Procter & Gamble','Estée Lauder','Constellation Brands','Alvarez & Marsal','Fractal Analytics','VE Commercial Vehicles','ISB Mohali','Thapar Institute'];
+  const items = clients.map(c => `<span class="marquee-item">${c.replace('&','&amp;')}</span>`).join('');
+  hero.insertAdjacentHTML('afterend', `<div class="marquee" aria-label="Clients and institutions"><div class="marquee-track">${items}${items}</div></div>`);
+
+  // Stagger reveals within groups
+  document.querySelectorAll('.stub-row,.pill-row,.project-grid,.edu-feature').forEach(g =>
+    [...g.querySelectorAll('.reveal')].forEach((el,k) => el.style.setProperty('--d', `${k*90}ms`)));
+  document.querySelectorAll('.kpi-row').forEach(r => [...r.children].forEach((k,n) => k.style.setProperty('--k', n)));
+
+  // Observer for headings, route card, counters
+  const obs = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    if (el.classList.contains('route-card')) drawRoute(el);
+    else if (el.dataset.count) countUp(el);
+    else el.classList.add('in');
+    obs.unobserve(el);
+  }), {threshold:.3});
+  document.querySelectorAll('.sec-head').forEach(el => obs.observe(el));
+
+  // Route card: dots and lines draw in sequence
+  const route = document.querySelector('.route-card');
+  function drawRoute(card){
+    const parts = card.querySelectorAll('.dot,.route-line,.label'); let t = 0;
+    card.querySelectorAll('.route-track').forEach(track => [...track.children].forEach(node => {
+      const d = t; t += 140;
+      node.querySelectorAll?.('.dot,.label').forEach(x => x.style.transitionDelay = d+'ms');
+      if (node.classList.contains('route-line')) node.style.transitionDelay = d+'ms';
+    }));
+    card.classList.add('drawn');
+  }
+  if (route) obs.observe(route);
+
+  // Count-up numbers on recognition stubs
+  document.querySelectorAll('.stub .amt').forEach(el => {
+    const m = el.textContent.match(/^([^\d]*)([\d,]+)(.*)$/);
+    if (!m) return;
+    el.dataset.count = m[2].replace(/,/g,''); el.dataset.pre = m[1]; el.dataset.post = m[3]; el.dataset.indian = m[2].includes(',') && m[1].includes('₹');
+    el.textContent = m[1] + '0' + m[3]; obs.observe(el);
+  });
+  function countUp(el){
+    const end = +el.dataset.count, dur = 1400, t0 = performance.now();
+    const fmt = n => el.dataset.indian === 'true' ? n.toLocaleString('en-IN') : n.toLocaleString('en-US');
+    const step = t => { const p = Math.min((t - t0)/dur, 1), e = 1 - Math.pow(1-p, 3);
+      el.textContent = el.dataset.pre + fmt(Math.round(end*e)) + el.dataset.post; if (p < 1) requestAnimationFrame(step); };
+    reduce ? (el.textContent = el.dataset.pre + fmt(end) + el.dataset.post) : requestAnimationFrame(step);
+  }
+
+  if (reduce || matchMedia('(hover:none)').matches) return;
+
+  // Spotlight + 3D tilt
+  document.querySelectorAll('.card,.edu-card,.stub,.pill').forEach(c => {
+    const tilt = c.classList.contains('card') || c.classList.contains('edu-card') ? 5 : 3;
+    c.addEventListener('mousemove', e => {
+      const r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      c.style.setProperty('--mx', x+'px'); c.style.setProperty('--my', y+'px');
+      c.style.transform = `perspective(900px) rotateX(${(.5 - y/r.height)*tilt}deg) rotateY(${(x/r.width - .5)*tilt}deg) translateY(-4px)`;
+    });
+    c.addEventListener('mouseleave', () => c.style.transform = '');
+  });
+
+  // Magnetic buttons
+  document.querySelectorAll('.hero-links a,.demo-link').forEach(b => {
+    b.addEventListener('mousemove', e => { const r = b.getBoundingClientRect();
+      b.style.transform = `translate(${(e.clientX - r.left - r.width/2)*.25}px,${(e.clientY - r.top - r.height/2)*.35}px)`; });
+    b.addEventListener('mouseleave', () => b.style.transform = '');
+  });
+
+  // Cursor glow
+  const glow = document.createElement('div'); glow.className = 'cursor-glow'; document.body.appendChild(glow);
+  let gx = 0, gy = 0, tx = 0, ty = 0;
+  addEventListener('mousemove', e => { tx = e.clientX; ty = e.clientY; glow.style.opacity = 1; }, {passive:true});
+  (function loop(){ gx += (tx-gx)*.12; gy += (ty-gy)*.12; glow.style.left = gx+'px'; glow.style.top = gy+'px'; requestAnimationFrame(loop); })();
+
+  // Hero parallax on blob
+  const blob = hero.querySelector('.hero-blob');
+  addEventListener('scroll', () => { const y = scrollY; if (y < 900) blob.style.transform = `translateY(${y*.25}px) rotate(${y*.03}deg)`; }, {passive:true});
+})();
+</script>
+<!-- ===== /Motion layer ===== -->
+
 </body>
 </html>
